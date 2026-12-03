@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مطعم النكهة</title>
+<style>
+:root{--bg:#fff7ef;--card:rgba(255,255,255,.75);--text:#2a1710;--muted:#7a5b4c;--a:#e8590c;--b:#f59f00;--c:#c2255c;--line:rgba(232,89,12,.2);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#190f0b;--card:rgba(255,255,255,.07);--text:#fff1e6;--muted:#c9a893;--line:rgba(255,255,255,.12)}}
+:root[data-theme="dark"]{--bg:#190f0b;--card:rgba(255,255,255,.07);--text:#fff1e6;--muted:#c9a893;--line:rgba(255,255,255,.12)}
+html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,"Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:float 16s ease-in-out infinite}
+.b1{width:340px;height:340px;background:var(--a);top:-80px;right:-60px}
+.b2{width:300px;height:300px;background:var(--b);bottom:5%;left:-80px;animation-delay:-5s}
+.b3{width:260px;height:260px;background:var(--c);top:45%;right:30%;animation-delay:-9s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-50px) scale(1.15)}66%{transform:translate(-50px,30px) scale(.9)}}
+nav{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;backdrop-filter:blur(14px);background:var(--card);border-bottom:1px solid var(--line);z-index:5}
+nav b{font-size:20px;background:linear-gradient(90deg,var(--a),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{border:0;cursor:pointer;padding:11px 22px;border-radius:999px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--a),var(--b));transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(232,89,12,.4)}
+.btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.hero{text-align:center;padding:70px 20px 30px;max-width:720px;margin:auto}
+.hero .plate{font-size:70px;display:inline-block;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h1{font-size:clamp(30px,7vw,52px);margin:10px 0 12px;line-height:1.25}
+.hero h1 span{background:linear-gradient(90deg,var(--a),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:17px;line-height:1.8}
+section{max-width:1000px;margin:auto;padding:30px 20px}
+h2{text-align:center;margin:0 0 22px}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.tab{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;cursor:pointer;transition:.25s}
+.tab.on{background:linear-gradient(90deg,var(--a),var(--b));color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;backdrop-filter:blur(10px);opacity:0;transform:translateY(30px)}
+.card.in{opacity:1;transform:none;transition:opacity .6s,transform .6s,box-shadow .3s}
+.card.in:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(232,89,12,.25)}
+.ic{font-size:38px}
+.card h3{margin:8px 0 4px}
+.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.price{font-size:24px;font-weight:800;color:var(--a);margin-top:10px}
+.price small{font-size:13px;color:var(--muted);font-weight:400}
+.steps{position:relative;max-width:620px;margin:auto;padding-right:34px}
+.steps::before{content:"";position:absolute;right:15px;top:6px;bottom:6px;width:3px;background:linear-gradient(var(--a),var(--c));border-radius:3px}
+.step{position:relative;margin-bottom:22px;opacity:0;transform:translateX(30px)}
+.step.in{opacity:1;transform:none;transition:opacity .7s,transform .7s}
+.step i{position:absolute;right:-34px;top:2px;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--c));color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;box-shadow:0 0 0 6px var(--bg)}
+.step div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.step b{display:block;margin-bottom:4px}
+.step span{color:var(--muted);font-size:14px}
+#admin{display:none}
+#admin.open{display:block}
+.row{display:grid;grid-template-columns:50px 1fr 90px 1fr 44px;gap:8px;margin-bottom:10px}
+input{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);width:100%}
+.del{background:#ef4444;color:#fff;border:0;border-radius:12px;cursor:pointer;font-size:18px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#msg{margin-top:12px;color:var(--muted);min-height:22px}
+footer{text-align:center;color:var(--muted);padding:30px 20px 50px}
+@media(max-width:640px){.row{grid-template-columns:50px 1fr 90px 44px}}
+@media (prefers-reduced-motion:reduce){.blob,.plate{animation:none}.card,.step{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+<nav>
+  <b>🍽️ مطعم النكهة</b>
+  <button class="btn ghost" id="adminBtn">⚙️ لوحة المدير</button>
+</nav>
+
+<header class="hero">
+  <div class="plate">🍛</div>
+  <h1>أطباق أصيلة بـ<span>نكهة لا تنسى</span></h1>
+  <p>طبخ طازج كل يوم، وخدمة سريعة. شوف قائمتنا واطلب في دقائق.</p>
+  <button class="btn" onclick="document.getElementById('menu').scrollIntoView()">شوف القائمة</button>
+</header>
+
+<section id="menu">
+  <h2>قائمة الطعام</h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="list"></div>
+</section>
+
+<section id="admin">
+  <h2>🔧 لوحة المدير</h2>
+  <div class="card in" style="transform:none">
+    <div id="rows"></div>
+    <div class="bar">
+      <button class="btn ghost" id="add">+ إضافة طبق</button>
+      <button class="btn" id="save">💾 حفظ التغييرات</button>
+    </div>
+    <div id="msg"></div>
+  </div>
+</section>
+
+<section id="how">
+  <h2>كيفاش تطلب؟</h2>
+  <div class="steps">
+    <div class="step"><i>1</i><div><b>اختار طبقك</b><span>تصفح القائمة وحدد اللي يعجبك.</span></div></div>
+    <div class="step"><i>2</i><div><b>أكد الطلب</b><span>اتصل بنا أو جي للمطعم وقول لنا الطلب.</span></div></div>
+    <div class="step"><i>3</i><div><b>نحضرو لك</b><span>طبخ طازج في أقل وقت.</span></div></div>
+    <div class="step"><i>4</i><div><b>بالصحة والراحة</b><span>تستلم طلبك وتستمتع به.</span></div></div>
+  </div>
+</section>
+
+<footer>© 2026 — مطعم النكهة</footer>
+
+<script>
+// ===== الإعدادات =====
+const ADMIN_PASSWORD = "1234"; // بدّلها!
+const STORAGE_KEY = "restaurant_menu";
+
+const DEFAULTS = [
+  { icon: "🍕", name: "بيتزا مارغريتا", desc: "عجينة طازجة، جبن، صلصة طماطم", price: 600, cat: "أطباق رئيسية" },
+  { icon: "🍔", name: "برغر دجاج", desc: "مع بطاطا وصلصة خاصة", price: 550, cat: "أطباق رئيسية" },
+  { icon: "🥗", name: "سلطة الموسم", desc: "خضر طازجة وزيت زيتون", price: 300, cat: "مقبلات" },
+  { icon: "🍰", name: "حلوى اليوم", desc: "من صنع الشيف", price: 250, cat: "حلويات" },
+  { icon: "🥤", name: "عصير طبيعي", desc: "فواكه الموسم", price: 200, cat: "مشروبات" }
+];
+
+// ===== الحالة =====
+let items;
+try { items = JSON.parse(localStorage.getItem(STORAGE_KEY)) || null; } catch (e) { items = null; }
+if (!Array.isArray(items)) items = DEFAULTS.map(x => ({ ...x }));
+let cur = "الكل";
+
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n || 0).toLocaleString("ar-DZ");
+
+// ===== حركة الظهور عند التمرير =====
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".step").forEach((s, i) => {
+  s.style.transitionDelay = i * 150 + "ms";
+  io.observe(s);
+});
+
+// ===== عرض القائمة =====
+function renderTabs() {
+  const cats = ["الكل", ...new Set(items.map(i => i.cat).filter(Boolean))];
+  if (!cats.includes(cur)) cur = "الكل";
+  const t = $("tabs");
+  t.textContent = "";
+  cats.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "tab" + (c === cur ? " on" : "");
+    b.textContent = c;
+    b.onclick = () => { cur = c; renderTabs(); renderList(); };
+    t.appendChild(b);
+  });
+}
+
+function renderList() {
+  const box = $("list");
+  box.textContent = "";
+  items
+    .filter(i => cur === "الكل" || i.cat === cur)
+    .forEach((it, i) => {
+      const c = document.createElement("div");
+      c.className = "card";
+      c.style.transitionDelay = i * 80 + "ms";
+
+      const ic = document.createElement("div");
+      ic.className = "ic";
+      ic.textContent = it.icon || "🍽️";
+
+      const h = document.createElement("h3");
+      h.textContent = it.name;
+
+      const d = document.createElement("p");
+      d.textContent = it.desc || "";
+
+      const p = document.createElement("div");
+      p.className = "price";
+      p.textContent = fmt(it.price) + " ";
+      const s = document.createElement("small");
+      s.textContent = "دج";
+      p.appendChild(s);
+
+      c.append(ic, h, d, p);
+      box.appendChild(c);
+      io.observe(c);
+    });
+}
+
+// ===== لوحة المدير =====
+function renderRows() {
+  const box = $("rows");
+  box.textContent = "";
+  items.forEach((it, i) => {
+    const input = (value, placeholder, onChange, type) => {
+      const x = document.createElement("input");
+      if (type) x.type = type;
+      x.value = value;
+      x.placeholder = placeholder;
+      x.oninput = () => onChange(x.value);
+      return x;
+    };
+
+    const r = document.createElement("div");
+    r.className = "row";
+
+    const del = document.createElement("button");
+    del.className = "del";
+    del.textContent = "×";
+    del.onclick = () => { items.splice(i, 1); renderRows(); };
+
+    r.append(
+      input(it.icon, "🍽️", v => (it.icon = v)),
+      input(it.name, "اسم الطبق", v => (it.name = v)),
+      input(it.price, "السعر", v => (it.price = +v), "number"),
+      input(it.cat || "", "الصنف", v => (it.cat = v)),
+      del
+    );
+
+    const r2 = document.createElement("div");
+    r2.style.marginBottom = "16px";
+    r2.appendChild(input(it.desc || "", "الوصف", v => (it.desc = v)));
+
+    box.append(r, r2);
+  });
+}
+
+$("adminBtn").onclick = () => {
+  if ($("admin").classList.contains("open")) {
+    $("admin").classList.remove("open");
+    return;
+  }
+  const pw = prompt("كلمة سر المدير:");
+  if (pw !== ADMIN_PASSWORD) { alert("كلمة السر غلط"); return; }
+  $("admin").classList.add("open");
+  renderRows();
+  $("admin").scrollIntoView();
+};
+
+$("add").onclick = () => {
+  items.push({ icon: "🍽️", name: "طبق جديد", desc: "", price: 0, cat: "أطباق رئيسية" });
+  renderRows();
+};
+
+$("save").onclick = () => {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  $("msg").textContent = "✅ تم الحفظ";
+  renderTabs();
+  renderList();
+};
+
+// ===== تشغيل =====
+renderTabs();
+renderList();
+</script>
+</body>
+</html>
